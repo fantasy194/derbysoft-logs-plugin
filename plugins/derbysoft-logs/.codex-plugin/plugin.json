@@ -1,6 +1,6 @@
 {
   "name": "derbysoft-logs",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "DerbySoft PerfLog, StreamLog and Loki investigation with interactive analysis views and evidence-backed project process knowledge.",
   "author": {"name": "DerbySoft"},
   "license": "Proprietary",
@@ -9,6 +9,8 @@
   "extensions": {"com.openai": {"onboardingSkill": "./skills/configure-log-access/SKILL.md"}},
   "interface": {
     "displayName": "DerbySoft Logs",
+    "logo": "./assets/derbysoft-logs.svg",
+    "composerIcon": "./assets/derbysoft-logs.svg",
     "shortDescription": "联查 PerfLog、StreamLog 和 Loki 应用日志",
     "category": "Productivity",
     "capabilities": ["Read"],

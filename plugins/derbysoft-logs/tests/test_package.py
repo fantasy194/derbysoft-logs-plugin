@@ -10,6 +10,11 @@ def test_manifest_references_and_stdio_launchers():
     plugin = json.loads((ROOT / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
     assert (ROOT / plugin["skills"]).is_dir()
     assert (ROOT / plugin["extensions"]["com.openai"]["onboardingSkill"]).is_file()
+    icon = ROOT / plugin["interface"]["logo"]
+    assert icon == ROOT / plugin["interface"]["composerIcon"]
+    assert icon.is_file()
+    included = json.loads((ROOT / "package-files.json").read_text(encoding="utf-8"))
+    assert icon.relative_to(ROOT).as_posix() in included
     config = json.loads((ROOT / plugin["mcpServers"]).read_text(encoding="utf-8"))
     assert set(config["mcpServers"]) == {"opensearch", "streamlog", "loki", "settings", "semantics", "analysis"}
     assert config["mcpServers"]["semantics"]["env_vars"] == ["DERBYSOFT_LOGS_HOME"]

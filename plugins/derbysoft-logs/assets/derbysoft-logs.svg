@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="DerbySoft Logs">
+  <mask id="logs-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+    <rect width="96" height="96" fill="#fff"/>
+    <circle cx="66" cy="65" r="18" fill="#000"/>
+  </mask>
+  <rect width="96" height="96" rx="22" fill="#E9EDFF"/>
+  <!-- 日志面板 + 瀑布式请求链 -->
+  <g mask="url(#logs-cut)">
+    <rect x="18" y="17" width="52" height="60" rx="10" fill="#4057E3"/>
+    <rect x="26" y="27" width="30" height="7" rx="3.5" fill="#FFFFFF"/>
+    <rect x="32" y="40" width="28" height="7" rx="3.5" fill="#AAB7FF"/>
+    <rect x="38" y="53" width="9" height="7" rx="3.5" fill="#FFFFFF"/>
+  </g>
+  <!-- 放大镜：分析 -->
+  <path d="M71.2 74.8 L75.8 70.2 L83.4 77.8 A3.25 3.25 0 0 1 78.8 82.4 Z" fill="#1F2F9E"/>
+  <circle cx="66" cy="65" r="14" fill="#1F2F9E"/>
+  <circle cx="66" cy="65" r="7.5" fill="#C9D2FF"/>
+</svg>
