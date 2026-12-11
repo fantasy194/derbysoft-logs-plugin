@@ -1,6 +1,6 @@
 # Direct MCP query workflows
 
-These are tool arguments to compose in memory, not instructions to create files or scripts. Select one environment and carry its explicit name through every call.
+These are tool arguments to compose in memory, not instructions to create files or scripts. Carry the explicit environment through every call in each investigation branch. When checking multiple plausible environments, query and report each separately.
 
 ## Discover business logs
 

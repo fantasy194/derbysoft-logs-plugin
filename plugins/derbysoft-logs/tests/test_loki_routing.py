@@ -104,6 +104,9 @@ async def test_stdio_starts_and_lists_tools_without_configuration(isolated):
         listed = await session.list_tools()
         assert {tool.name for tool in listed.tools} == {"list_log_environments", "list_loki_labels", "search_console_logs", "query_loki"}
         assert all(tool.annotations.read_only_hint for tool in listed.tools)
+        environment_tool = next(tool for tool in listed.tools if tool.name == "list_log_environments")
+        assert "conversation context" in environment_tool.description
+        assert "bounded read-only lookup" in environment_tool.description
         catalog = await session.call_tool("list_log_environments", {})
         assert not catalog.is_error
         assert catalog.structured_content == {"environments": [], "default_environment": None}

@@ -259,7 +259,10 @@ def list_log_environments() -> dict[str, Any]:
     """List configured environments and unexpired local metadata-denial hints for their default index.
 
     Hints are scoped observations, not permissions tests; absence means unknown.
-    No network request is made. Ask if no environment choice is unambiguous.
+    No network request is made. Use the request and relevant conversation context
+    to select environments. If still unclear, a bounded read-only lookup in each
+    plausible environment or a clarification may resolve the question. Label each
+    environment and keep results separate.
     """
     try:
         catalog = environment_catalog()

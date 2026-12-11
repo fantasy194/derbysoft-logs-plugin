@@ -26,7 +26,12 @@ def _execute(action: Callable[[LokiClient], dict[str, Any]], environment: str | 
 
 @mcp.tool(annotations=READ_ONLY)
 def list_log_environments() -> dict[str, Any]:
-    """List configured environment names and default without retrieving credentials."""
+    """List configured environment names and default without retrieving credentials.
+
+    Use the request and relevant conversation context to choose the environment.
+    If still unclear, a bounded read-only lookup in each plausible environment or
+    a clarification may resolve the question. Label environments separately.
+    """
     return environment_catalog()
 
 
